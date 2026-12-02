@@ -20,7 +20,7 @@
             font-family: 'Inter', sans-serif;
             background-color: #050505;
         }
-        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #050505; }
         ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
 
@@ -55,7 +55,7 @@
         </div>
     </nav>
 
-   <header class="relative h-[85vh] max-w-[95%] mx-auto mt-24 rounded-[2.5rem] flex flex-col items-center justify-center overflow-hidden border border-white/10 shadow-2xl">
+    <header class="relative h-[85vh] max-w-[95%] mx-auto mt-24 rounded-[2.5rem] flex flex-col items-center justify-center overflow-hidden border border-white/10 shadow-2xl">
         <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-90">
             <source src="assets/videos/Animated_Image_Request_Fulfilled.mp4" type="video/mp4">
         </video>
@@ -78,96 +78,94 @@
         </div>
     </header> 
     
+    <!-- ONLY TWO 5TH SEM SUBJECTS: CN LAB & WEB LAB -->
     <main id="subjects-section" class="max-w-[95%] mx-auto px-6 py-32">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div onclick="openSubject('ada')" class="subject-card group cursor-pointer relative overflow-hidden bg-white/5 border border-white/10 p-6 rounded-[2rem]">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div onclick="openSubject('cn')" class="subject-card group cursor-pointer relative overflow-hidden bg-white/5 border border-white/10 p-8 rounded-[2rem] transition-all hover:border-cyan-500/40">
+                <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <i class="ph ph-plugs-connected text-4xl mb-4 text-white/70 group-hover:text-cyan-400 transition-colors"></i>
+                <h3 class="text-2xl font-light tracking-wide relative z-10">CN Lab</h3>
+                <p class="text-gray-400 text-xs mt-2 font-extralight relative z-10">Computer Networks Laboratory (BCS502) &bull; 10 Programs</p>
+                <span class="inline-block mt-4 text-[11px] font-mono text-cyan-400/70 relative z-10">Shortcut: c1 &ndash; c10</span>
+            </div>
+
+            <div onclick="openSubject('web')" class="subject-card group cursor-pointer relative overflow-hidden bg-white/5 border border-white/10 p-8 rounded-[2rem] transition-all hover:border-purple-500/40">
                 <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <i class="ph ph-tree-structure text-3xl mb-4 text-white/70 group-hover:text-purple-400 transition-colors"></i>
-                <h3 class="text-xl font-light tracking-wide relative z-10">ADA</h3>
-                <p class="text-gray-500 text-xs mt-2 font-extralight relative z-10">Design & Analysis of Algorithms</p>
-            </div>
-            <div onclick="openSubject('dbms')" class="subject-card group cursor-pointer relative overflow-hidden bg-white/5 border border-white/10 p-6 rounded-[2rem]">
-                <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <i class="ph ph-database text-3xl mb-4 text-white/70 group-hover:text-blue-400 transition-colors"></i>
-                <h3 class="text-xl font-light tracking-wide relative z-10">DBMS</h3>
-                <p class="text-gray-500 text-xs mt-2 font-extralight relative z-10">Database Management Systems</p>
-            </div>
-            <div onclick="openSubject('latex')" class="subject-card group cursor-pointer relative overflow-hidden bg-white/5 border border-white/10 p-6 rounded-[2rem]">
-                <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <i class="ph ph-article text-3xl mb-4 text-white/70 group-hover:text-green-400 transition-colors"></i>
-                <h3 class="text-xl font-light tracking-wide relative z-10">LaTeX</h3>
-                <p class="text-gray-500 text-xs mt-2 font-extralight relative z-10">Document Typesetting</p>
-            </div>
-            <div onclick="openSubject('mc')" class="subject-card group cursor-pointer relative overflow-hidden bg-white/5 border border-white/10 p-6 rounded-[2rem]">
-                <div class="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <i class="ph ph-device-mobile text-3xl mb-4 text-white/70 group-hover:text-orange-400 transition-colors"></i>
-                <h3 class="text-xl font-light tracking-wide relative z-10">MC</h3>
-                <p class="text-gray-500 text-xs mt-2 font-extralight relative z-10">Micro Controller</p>
+                <i class="ph ph-globe text-4xl mb-4 text-white/70 group-hover:text-purple-400 transition-colors"></i>
+                <h3 class="text-2xl font-light tracking-wide relative z-10">Web Lab</h3>
+                <p class="text-gray-400 text-xs mt-2 font-extralight relative z-10">Web Technology Laboratory (BCSL504) &bull; 11 Programs</p>
+                <span class="inline-block mt-4 text-[11px] font-mono text-purple-400/70 relative z-10">Shortcut: w1 &ndash; w10 (w8a / w8b)</span>
             </div>
         </div>
     </main>
 
+    <!-- 5TH SEM CSE CLASS TIMETABLE (SECTION A & B TOGGLE) -->
     <section id="timetable-section" class="max-w-[95%] mx-auto px-6 py-24 border-t border-white/5 relative z-10">
-        <div class="text-center mb-12">
-            <h3 class="text-4xl md:text-5xl font-editorial text-white mb-4">Exam Schedule</h3>
-            <p class="text-gray-500 font-light text-sm tracking-widest uppercase">June - July 2026</p>
+        <div class="text-center mb-10">
+            <h3 class="text-4xl md:text-5xl font-editorial text-white mb-3">Class Timetable</h3>
+            <p class="text-gray-500 font-light text-xs sm:text-sm tracking-widest uppercase">V Semester CSE &bull; 2026-27 (2022 Scheme)</p>
+
+            <!-- Section A / Section B Switch -->
+            <div class="inline-flex mt-8 p-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+                <button id="btnSecA" onclick="switchSection('A')" class="px-6 py-2 rounded-full text-xs sm:text-sm font-light transition-all bg-white text-black font-medium">
+                    Section A
+                </button>
+                <button id="btnSecB" onclick="switchSection('B')" class="px-6 py-2 rounded-full text-xs sm:text-sm font-light transition-all text-gray-400 hover:text-white">
+                    Section B
+                </button>
+            </div>
         </div>
         
         <div class="overflow-x-auto rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-md shadow-2xl">
-            <table class="w-full text-left border-collapse min-w-[800px]">
+            <table class="w-full text-center border-collapse min-w-[980px]">
                 <thead>
-                    <tr class="bg-black/40 border-b border-white/10 text-gray-400 font-light text-xs uppercase tracking-widest">
-                        <th class="p-6">Date & Day</th>
-                        <th class="p-6">Subject Code</th>
-                        <th class="p-6">Time</th>
-                        <th class="p-6">Subject Name</th>
+                    <tr class="bg-black/40 border-b border-white/10 text-gray-400 font-light text-[11px] uppercase tracking-wider">
+                        <th class="p-4 text-left pl-6">Day</th>
+                        <th class="p-4">9.00 - 9.55</th>
+                        <th class="p-4">9.55 - 10.50</th>
+                        <th class="p-4">11.05 - 12.00</th>
+                        <th class="p-4">12.00 - 12.55</th>
+                        <th class="p-4 text-gray-500">12.55 - 1.45</th>
+                        <th class="p-4">1.45 - 2.40</th>
+                        <th class="p-4">2.40 - 3.35</th>
+                        <th class="p-4">3.35 - 4.20</th>
                     </tr>
                 </thead>
-                <tbody class="text-gray-300 font-light text-sm">
-                    <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
-                        <td class="p-6 text-white font-medium">22-06-2026 <span class="block text-xs text-gray-500 mt-1 font-light">Monday</span></td>
-                        <td class="p-6 font-mono text-purple-400">BCS401 <span class="block text-xs text-gray-500 mt-1">ADA</span></td>
-                        <td class="p-6 text-gray-400">2.00pm - 5.00pm</td>
-                        <td class="p-6">Analysis & Design of Algorithms</td>
-                    </tr>
-                    <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
-                        <td class="p-6 text-white font-medium">24-06-2026 <span class="block text-xs text-gray-500 mt-1 font-light">Wednesday</span></td>
-                        <td class="p-6 font-mono text-orange-400">BCS402 <span class="block text-xs text-gray-500 mt-1">MC</span></td>
-                        <td class="p-6 text-gray-400">2.00pm - 5.00pm</td>
-                        <td class="p-6">Microcontrollers</td>
-                    </tr>
-                    <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
-                        <td class="p-6 text-white font-medium">29-06-2026 <span class="block text-xs text-gray-500 mt-1 font-light">Monday</span></td>
-                        <td class="p-6 font-mono text-blue-400">BCS403 <span class="block text-xs text-gray-500 mt-1">DBMS</span></td>
-                        <td class="p-6 text-gray-400">2.00pm - 5.00pm</td>
-                        <td class="p-6">Database Management Systems</td>
-                    </tr>
-                    <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
-                        <td class="p-6 text-white font-medium">01-07-2026 <span class="block text-xs text-gray-500 mt-1 font-light">Wednesday</span></td>
-                        <td class="p-6 font-mono text-pink-400">BUHK408 <span class="block text-xs text-gray-500 mt-1">UHV</span></td>
-                        <td class="p-6 text-gray-400">2.00pm - 5.00pm</td>
-                        <td class="p-6">Universal Human Values</td>
-                    </tr>
-                    <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
-                        <td class="p-6 text-white font-medium">03-07-2026 <span class="block text-xs text-gray-500 mt-1 font-light">Friday</span></td>
-                        <td class="p-6 font-mono text-yellow-400">BCS405* <span class="block text-xs text-gray-500 mt-1">GT</span></td>
-                        <td class="p-6 text-gray-400">2.00pm - 5.00pm</td>
-                        <td class="p-6">Graph Theory</td>
-                    </tr>
-                    <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
-                        <td class="p-6 text-white font-medium">07-07-2026 <span class="block text-xs text-gray-500 mt-1 font-light">Tuesday</span></td>
-                        <td class="p-6 font-mono text-green-400">BCS456* <span class="block text-xs text-gray-500 mt-1">LaTeX</span></td>
-                        <td class="p-6 text-gray-400">2.00pm - 5.00pm</td>
-                        <td class="p-6">LaTeX Document Typesetting</td>
-                    </tr>
-                    <tr class="hover:bg-white/5 transition-colors">
-                        <td class="p-6 text-white font-medium">09-07-2026 <span class="block text-xs text-gray-500 mt-1 font-light">Thursday</span></td>
-                        <td class="p-6 font-mono text-red-400">BBOK407/C407 <span class="block text-xs text-gray-500 mt-1">Bio</span></td>
-                        <td class="p-6 text-gray-400">2.00pm - 5.00pm</td>
-                        <td class="p-6">Biology for Engineers</td>
-                    </tr>
+                <tbody id="timetableBody" class="text-gray-300 font-light text-xs sm:text-sm">
+                    <!-- Rendered dynamically by app.js based on Section A / B -->
                 </tbody>
             </table>
+        </div>
+
+        <!-- Subject & Faculty Reference Table -->
+        <div class="mt-12">
+            <h4 class="text-center text-lg font-light tracking-widest uppercase text-gray-400 mb-6">Subjects &amp; Faculty</h4>
+            <div class="overflow-x-auto rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-md">
+                <table class="w-full text-left border-collapse min-w-[700px]">
+                    <thead>
+                        <tr class="bg-black/40 border-b border-white/10 text-gray-400 font-light text-xs uppercase tracking-widest">
+                            <th class="p-4 pl-6">Code</th>
+                            <th class="p-4">Short</th>
+                            <th class="p-4">Subject Name</th>
+                            <th class="p-4">Faculty</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300 font-light text-xs sm:text-sm divide-y divide-white/5">
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-yellow-400">BCS501</td><td class="p-4 font-medium text-white">SE</td><td class="p-4">Software Engineering &amp; Project Management</td><td class="p-4 text-gray-400">Prof. Kadeejath Ramzeela (KR)</td></tr>
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-cyan-400">BCS502</td><td class="p-4 font-medium text-white">CN</td><td class="p-4">Computer Networks</td><td class="p-4 text-gray-400">Prof. Muhammad Saifudeen (MS)</td></tr>
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-green-400">BCS503</td><td class="p-4 font-medium text-white">TC</td><td class="p-4">Theory of Computation</td><td class="p-4 text-gray-400">Dr. Mohammed Hafeez M K (MH)</td></tr>
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-purple-400">BCSL504</td><td class="p-4 font-medium text-white">WEB LAB</td><td class="p-4">Web Technology Lab</td><td class="p-4 text-gray-400">Prof. Kadeejath Ramzeela / Prof. Fathimath Zuhra (KR/FZ)</td></tr>
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-blue-400">BCS515B</td><td class="p-4 font-medium text-white">AI</td><td class="p-4">Artificial Intelligence</td><td class="p-4 text-gray-400">Prof. Fathimath Raihana (FR)</td></tr>
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-gray-300">BCS586</td><td class="p-4 font-medium text-white">MINI PROJECT</td><td class="p-4">Mini Project</td><td class="p-4 text-gray-400">Prof. Fathimath Raihana / Prof. Ankitha Bekal / Mrs. Anshidha Nazrin (FR/AB/AN)</td></tr>
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-red-400">BRMK557</td><td class="p-4 font-medium text-white">RM</td><td class="p-4">Research Methodology and IPR</td><td class="p-4 text-gray-400">Dr. Sharmila Kumari M (SK)</td></tr>
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-emerald-400">BCS508</td><td class="p-4 font-medium text-white">EVS</td><td class="p-4">Environmental Studies</td><td class="p-4 text-gray-400">Mrs. Anshidha Nazrin (AN)</td></tr>
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-cyan-400">BCS502</td><td class="p-4 font-medium text-white">CN LAB</td><td class="p-4">Computer Networks Lab</td><td class="p-4 text-gray-400">Prof. Muhammad Saifudeen / Mr. Habeeb Ur Rehman (MS/HR)</td></tr>
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-gray-400">BNSK559 / BYOK559</td><td class="p-4 font-medium text-white">NSS / Yoga</td><td class="p-4">National Service Scheme / Yoga</td><td class="p-4 text-gray-400">Prof. Thameeza (TZ)</td></tr>
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-gray-400">BPEK559</td><td class="p-4 font-medium text-white">PE</td><td class="p-4">Physical Education (Sports and Athletics)</td><td class="p-4 text-gray-400">Dr. Mohammed Hafeez M K (MH)</td></tr>
+                        <tr class="hover:bg-white/5"><td class="p-4 pl-6 font-mono text-gray-400">ESP</td><td class="p-4 font-medium text-white">ESP</td><td class="p-4">Employability Skill Program</td><td class="p-4 text-gray-400">Prof. Jagadeesh / Prof. Mohammad Faizal (JD/ST)</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </section>
 
@@ -191,7 +189,7 @@
             </div>
 
             <div id="programListContainer" class="p-4 overflow-y-auto custom-scrollbar flex flex-col gap-2 flex-grow">
-                </div>
+            </div>
 
             <div id="printFooter" class="p-5 border-t border-white/10 bg-black/40 flex justify-end hidden">
                 <button onclick="printCondensed()" class="px-6 py-2 bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/30 rounded-full text-sm transition-all flex items-center gap-2">
@@ -229,7 +227,7 @@
                 </div>
                 <div id="guideView" class="absolute inset-0 overflow-y-auto p-8 custom-scrollbar bg-black/40 transition-transform duration-300 transform translate-x-full">
                     <div id="extraInfoArea" class="text-sm font-light text-gray-300 leading-relaxed max-w-3xl mx-auto prose prose-invert">
-                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -240,17 +238,19 @@
         <span>Press <kbd class="font-mono text-white bg-white/10 px-2 py-0.5 rounded border border-white/20">F11</kbd> for full-screen stealth</span>
     </div>
 
-    <script src="data/latex.js"></script>
-    <script src="data/ada.js"></script>
-    <script src="data/dbms.js"></script>
-    <script src="data/mc.js"></script>
+    <script src="data/cn.js"></script>
+    <script src="data/web.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-latex.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
     <script src="assets/js/app.js"></script>
 
-   <footer class="w-full pb-6 pt-12 flex justify-center relative z-10 border-t border-white/5">
+    <footer class="w-full pb-6 pt-12 flex justify-center relative z-10 border-t border-white/5">
         <p class="text-gray-500 text-sm font-light">&copy; 2026 Jamb. All rights reserved.</p>
     </footer>
 

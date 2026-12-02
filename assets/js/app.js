@@ -1,11 +1,14 @@
 // ==========================================
-// DATA & UI ROUTING
+// DATA & UI ROUTING (5TH SEM: CN & WEB LAB)
 // ==========================================
 const subjectDatabase = {
-    latex: typeof LATEX_PROGRAMS !== 'undefined' ? LATEX_PROGRAMS : [],
-    ada: typeof ADA_PROGRAMS !== 'undefined' ? ADA_PROGRAMS : [],
-    dbms: typeof DBMS_PROGRAMS !== 'undefined' ? DBMS_PROGRAMS : [],
-    mc: typeof MC_PROGRAMS !== 'undefined' ? MC_PROGRAMS : []
+    cn: typeof CN_PROGRAMS !== 'undefined' ? CN_PROGRAMS : [],
+    web: typeof WEB_PROGRAMS !== 'undefined' ? WEB_PROGRAMS : []
+};
+
+const subjectNames = {
+    cn: "CN Lab (BCS502)",
+    web: "Web Lab (BCSL504)"
 };
 
 let isCodeView = true;
@@ -27,8 +30,8 @@ function escapeHtml(unsafe) {
 
 function openSubject(subjectKey) {
     currentSubject = subjectKey;
-    const programs = subjectDatabase[subjectKey];
-    subjectTitle.innerText = subjectKey.toUpperCase() + " Programs";
+    const programs = subjectDatabase[subjectKey] || [];
+    subjectTitle.innerText = subjectNames[subjectKey] || (subjectKey.toUpperCase() + " Programs");
     programListContainer.innerHTML = '';
 
     if (programs.length === 0) {
@@ -36,9 +39,8 @@ function openSubject(subjectKey) {
     } else {
         programs.forEach((prog, index) => {
             const card = document.createElement('div');
-            card.className = "bg-white/5 border border-white/10 p-3 rounded-xl flex justify-between items-center group transition-colors";
+            card.className = "bg-white/5 border border-white/10 p-3 rounded-xl flex justify-between items-center group transition-colors hover:bg-white/10";
             
-            // Checkbox for Condensed Print (Hidden by default)
             card.innerHTML = `
                 <div class="flex items-center gap-4 w-full">
                     <input type="checkbox" data-index="${index}" class="prog-checkbox hidden w-5 h-5 accent-purple-500 cursor-pointer shrink-0">
@@ -52,7 +54,6 @@ function openSubject(subjectKey) {
         });
     }
 
-    // Reset Selection Mode UI state every time a subject is opened
     isSelectMode = false;
     document.getElementById('selectBtn').classList.remove('hidden');
     document.getElementById('selectAllBtn').classList.add('hidden');
@@ -83,7 +84,7 @@ function toggleSelectMode() {
     } else {
         checkboxes.forEach(cb => {
             cb.classList.add('hidden');
-            cb.checked = false; // uncheck all on cancel
+            cb.checked = false;
         });
         selectBtn.classList.remove('hidden');
         selectAllBtn.classList.add('hidden');
@@ -108,28 +109,25 @@ function openCodeViewer(progIndex, subjectKey) {
     const prog = subjectDatabase[subjectKey][progIndex];
     document.getElementById('modalTitle').innerText = prog.title;
     
-    currentCodeString = prog.code; // Store for stealth toggling
+    currentCodeString = prog.code;
     
-    // Set highlighting language
-    let lang = 'language-clike';
-    if(subjectKey === 'latex') lang = 'language-latex';
-    if(subjectKey === 'dbms') lang = 'language-sql';
+    let lang = prog.lang || (subjectKey === 'web' ? 'language-markup' : 'language-java');
     currentLangClass = lang;
 
-    // Make sure stealth mode is OFF initially
-    if(isStealthMode) toggleStealthMode(); 
+    if (isStealthMode) toggleStealthMode(); 
     else renderNormalCode();
 
-    // Populate Guide & PDF Viewer
     const extraInfoArea = document.getElementById('extraInfoArea');
     let infoHTML = '';
-    const formatText = (text) => text.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>').replace(/\n/g, '<br>');
+    const formatText = (text) => text
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-white/10 text-cyan-300 font-mono text-xs">$1</code>')
+        .replace(/\n/g, '<br>');
 
     if (prog.executionSteps) infoHTML += `<div class="mb-8 p-6 bg-white/5 rounded-xl border border-white/10">${formatText(prog.executionSteps)}</div>`;
     if (prog.manualSteps) infoHTML += `<div class="mb-8 p-6 bg-purple-500/10 rounded-xl border border-purple-500/20">${formatText(prog.manualSteps)}</div>`;
     if (prog.ioData) infoHTML += `<div class="mb-8 p-6 bg-black/50 rounded-xl border border-white/10 font-mono text-xs text-green-400">${formatText(prog.ioData)}</div>`;
     
-    // PDF Viewer Injection
     if (prog.pdfPath) {
         infoHTML += `
         <div class="mt-8 border-t border-white/10 pt-8">
@@ -150,7 +148,6 @@ function openCodeViewer(progIndex, subjectKey) {
     }
     extraInfoArea.innerHTML = infoHTML;
 
-    // Reset View
     isCodeView = true;
     updateToggleUI();
 
@@ -166,26 +163,26 @@ function closeCodeModal() {
     codeModal.classList.add('opacity-0');
     setTimeout(() => {
         codeModal.classList.add('hidden');
-        if(isStealthMode) toggleStealthMode(); // Reset stealth if closed
+        if (isStealthMode) toggleStealthMode();
     }, 300);
 }
 
 // ==========================================
 // STEALTH MODE & PRINTING
 // ==========================================
-
 function renderNormalCode() {
     const codeArea = document.getElementById('codeArea');
     codeArea.innerHTML = '';
     codeArea.textContent = currentCodeString;
     codeArea.className = `${currentLangClass} line-numbers font-mono`;
-    Prism.highlightElement(codeArea);
+    if (typeof Prism !== 'undefined') {
+        Prism.highlightElement(codeArea);
+    }
 }
 
 function renderStealthCode() {
     const codeArea = document.getElementById('codeArea');
-    codeArea.className = "font-mono"; // Remove Prism classes
-    // Split code into lines and wrap each in a hoverable div
+    codeArea.className = "font-mono";
     const lines = currentCodeString.split('\n');
     codeArea.innerHTML = lines.map(line => `<div class="stealth-line">${escapeHtml(line) || ' '}</div>`).join('');
 }
@@ -201,29 +198,23 @@ function toggleStealthMode() {
         btnText.innerText = "Write Mode Off";
         toggleBtn.classList.add('stealth-btn-active');
         renderStealthCode();
-        // Force Code View to hide Output Guide while in stealth
-        if(!isCodeView) toggleGuide(); 
+        if (!isCodeView) toggleGuide(); 
 
-        // Show F11 Toast
-        if(stealthToast) {
+        if (stealthToast) {
             stealthToast.classList.remove('hidden');
             setTimeout(() => stealthToast.classList.remove('opacity-0'), 10);
-            
-            // Hide Toast after 4 seconds
             setTimeout(() => {
                 stealthToast.classList.add('opacity-0');
                 setTimeout(() => stealthToast.classList.add('hidden'), 500);
             }, 4000);
         }
-
     } else {
         document.body.classList.remove('stealth-active');
         btnText.innerText = "Write Mode On";
         toggleBtn.classList.remove('stealth-btn-active');
         renderNormalCode();
         
-        // Force hide toast if they toggle off early
-        if(stealthToast) {
+        if (stealthToast) {
             stealthToast.classList.add('opacity-0');
             setTimeout(() => stealthToast.classList.add('hidden'), 500);
         }
@@ -262,7 +253,6 @@ function printCondensed() {
 
     printHTML += `</body></html>`;
 
-    // Open hidden window and trigger native browser print to PDF
     let printWin = window.open('', '_blank');
     printWin.document.write(printHTML);
     printWin.document.close();
@@ -276,8 +266,7 @@ function printCondensed() {
 // TOGGLE GUIDE LOGIC
 // ==========================================
 function toggleGuide() {
-    if(isStealthMode) return; // Prevent switching to guide in stealth mode
-
+    if (isStealthMode) return;
     isCodeView = !isCodeView;
     updateToggleUI();
 }
@@ -320,48 +309,218 @@ function copyCode() {
 }
 
 // ==========================================
-// STEALTH GLOBAL CLIPBOARD SHORTCUTS
+// 5TH SEM CSE TIMETABLE DATA & TOGGLE
+// ==========================================
+const TIMETABLE_DATA = {
+    A: [
+        {
+            day: "MON",
+            slots: [
+                { text: "MP-LAB-A1(NT) / WEB-LAB-A2(HPC)", span: 2, type: "lab" },
+                { text: "ESP", span: 1, type: "other" },
+                { text: "TC", span: 1, type: "tc" },
+                { text: "LUNCH", span: 1, type: "break" },
+                { text: "ESP", span: 1, type: "other" },
+                { text: "CN", span: 1, type: "cn" },
+                { text: "SE", span: 1, type: "se" }
+            ]
+        },
+        {
+            day: "TUE",
+            slots: [
+                { text: "SE", span: 1, type: "se" },
+                { text: "TC", span: 1, type: "tc" },
+                { text: "CN-LAB (CC-2)", span: 2, type: "lab" },
+                { text: "LUNCH", span: 1, type: "break" },
+                { text: "EVS", span: 1, type: "other" },
+                { text: "AI", span: 1, type: "ai" },
+                { text: "CN", span: 1, type: "cn" }
+            ]
+        },
+        {
+            day: "WED",
+            slots: [
+                { text: "CN", span: 1, type: "cn" },
+                { text: "AI", span: 1, type: "ai" },
+                { text: "RM", span: 1, type: "rm" },
+                { text: "SE", span: 1, type: "se" },
+                { text: "LUNCH", span: 1, type: "break" },
+                { text: "EVS", span: 1, type: "other" },
+                { text: "AI", span: 1, type: "ai" },
+                { text: "DEPT MEETING", span: 1, type: "other" }
+            ]
+        },
+        {
+            day: "THU",
+            slots: [
+                { text: "AI", span: 1, type: "ai" },
+                { text: "TC", span: 1, type: "tc" },
+                { text: "SE", span: 1, type: "se" },
+                { text: "TC(T)", span: 1, type: "tc" },
+                { text: "LUNCH", span: 1, type: "break" },
+                { text: "RM(T)", span: 1, type: "rm" },
+                { text: "MP-LAB-A2(NT) / WEB-LAB-A1(HPC)", span: 2, type: "lab" }
+            ]
+        },
+        {
+            day: "FRI",
+            slots: [
+                { text: "CN", span: 1, type: "cn" },
+                { text: "RM(T)", span: 1, type: "rm" },
+                { text: "TC(T)", span: 1, type: "tc" },
+                { text: "COUNSELING / YOGA / NSS", span: 1, type: "other" },
+                { text: "LUNCH", span: 1, type: "break" },
+                { text: "RM", span: 1, type: "rm" },
+                { text: "MP-LAB-A1(NOVEL) / MP-LAB-A2(NT)", span: 2, type: "lab" }
+            ]
+        }
+    ],
+    B: [
+        {
+            day: "MON",
+            slots: [
+                { text: "TC", span: 1, type: "tc" },
+                { text: "RM", span: 1, type: "rm" },
+                { text: "AI", span: 1, type: "ai" },
+                { text: "CN", span: 1, type: "cn" },
+                { text: "LUNCH", span: 1, type: "break" },
+                { text: "RM(T)", span: 1, type: "rm" },
+                { text: "MP-LAB-B1(NOVEL) / MP-LAB-B2(NT)", span: 2, type: "lab" }
+            ]
+        },
+        {
+            day: "TUE",
+            slots: [
+                { text: "RM", span: 1, type: "rm" },
+                { text: "AI", span: 1, type: "ai" },
+                { text: "ESP", span: 1, type: "other" },
+                { text: "EVS", span: 1, type: "other" },
+                { text: "LUNCH", span: 1, type: "break" },
+                { text: "ESP", span: 1, type: "other" },
+                { text: "SE", span: 1, type: "se" },
+                { text: "TC", span: 1, type: "tc" }
+            ]
+        },
+        {
+            day: "WED",
+            slots: [
+                { text: "RM(T)", span: 1, type: "rm" },
+                { text: "SE", span: 1, type: "se" },
+                { text: "CN", span: 1, type: "cn" },
+                { text: "EVS", span: 1, type: "other" },
+                { text: "LUNCH", span: 1, type: "break" },
+                { text: "MP-LAB-B2(NT) / WEB-LAB-B1(HPC)", span: 2, type: "lab" },
+                { text: "DEPT MEETING", span: 1, type: "other" }
+            ]
+        },
+        {
+            day: "THU",
+            slots: [
+                { text: "CN LAB (CC-2)", span: 2, type: "lab" },
+                { text: "CN", span: 1, type: "cn" },
+                { text: "AI", span: 1, type: "ai" },
+                { text: "LUNCH", span: 1, type: "break" },
+                { text: "SE", span: 1, type: "se" },
+                { text: "CN", span: 1, type: "cn" },
+                { text: "TC", span: 1, type: "tc" }
+            ]
+        },
+        {
+            day: "FRI",
+            slots: [
+                { text: "TC(T)", span: 1, type: "tc" },
+                { text: "MP-LAB-B1(NT) / WEB-LAB-B2(HPC)", span: 2, type: "lab" },
+                { text: "COUNSELING / YOGA / NSS", span: 1, type: "other" },
+                { text: "LUNCH", span: 1, type: "break" },
+                { text: "AI", span: 1, type: "ai" },
+                { text: "SE", span: 1, type: "se" },
+                { text: "TC(T)", span: 1, type: "tc" }
+            ]
+        }
+    ]
+};
+
+const slotBadgeClass = {
+    lab: "bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-medium",
+    cn: "bg-slate-500/20 text-slate-200 border border-slate-500/30",
+    se: "bg-yellow-500/15 text-yellow-300 border border-yellow-500/30",
+    tc: "bg-green-500/15 text-green-300 border border-green-500/30",
+    ai: "bg-blue-500/15 text-blue-300 border border-blue-500/30",
+    rm: "bg-red-500/15 text-red-300 border border-red-500/30",
+    break: "text-gray-600 text-[10px] tracking-widest uppercase",
+    other: "bg-white/5 text-gray-300 border border-white/10"
+};
+
+function switchSection(section) {
+    const tbody = document.getElementById('timetableBody');
+    const btnA = document.getElementById('btnSecA');
+    const btnB = document.getElementById('btnSecB');
+    if (!tbody) return;
+
+    if (section === 'A') {
+        btnA.className = "px-6 py-2 rounded-full text-xs sm:text-sm transition-all bg-white text-black font-medium";
+        btnB.className = "px-6 py-2 rounded-full text-xs sm:text-sm font-light transition-all text-gray-400 hover:text-white";
+    } else {
+        btnB.className = "px-6 py-2 rounded-full text-xs sm:text-sm transition-all bg-white text-black font-medium";
+        btnA.className = "px-6 py-2 rounded-full text-xs sm:text-sm font-light transition-all text-gray-400 hover:text-white";
+    }
+
+    const rows = TIMETABLE_DATA[section] || [];
+    tbody.innerHTML = rows.map(row => {
+        const cells = row.slots.map(slot => {
+            const cls = slotBadgeClass[slot.type] || slotBadgeClass.other;
+            if (slot.type === 'break') {
+                return `<td colspan="${slot.span}" class="p-3 border-x border-white/5 bg-black/30"><span class="${cls}">${slot.text}</span></td>`;
+            }
+            return `<td colspan="${slot.span}" class="p-2.5"><div class="px-2.5 py-2 rounded-xl text-[11px] leading-snug ${cls}">${slot.text}</div></td>`;
+        }).join('');
+        return `<tr class="border-b border-white/5 hover:bg-white/[0.02] transition-colors"><td class="p-4 pl-6 text-left font-medium text-white tracking-wider">${row.day}</td>${cells}</tr>`;
+    }).join('');
+}
+
+// Initialize Timetable with Section A on load
+document.addEventListener('DOMContentLoaded', () => {
+    switchSection('A');
+});
+
+// ==========================================
+// STEALTH GLOBAL CLIPBOARD SHORTCUTS (c1-c10, w1-w10, w8a, w8b)
 // ==========================================
 let stealthKeyBuffer = "";
 let stealthBufferTimeout;
 let stealthExecuteTimeout;
 
 document.addEventListener('keydown', (e) => {
-    // Ignore keys if they are just being held down, to prevent spamming the buffer
     if (e.repeat) return;
 
-    // Only capture single character alphanumeric keys
     if (e.key.length === 1 && /[a-z0-9]/i.test(e.key)) {
         stealthKeyBuffer += e.key.toLowerCase();
         
         clearTimeout(stealthBufferTimeout);
-        clearTimeout(stealthExecuteTimeout); // Stop pending copy if user is still typing
+        clearTimeout(stealthExecuteTimeout);
 
-        stealthBufferTimeout = setTimeout(() => { stealthKeyBuffer = ""; }, 1500); // 1.5s overall typing window
+        stealthBufferTimeout = setTimeout(() => { stealthKeyBuffer = ""; }, 1500);
 
-        // Look for the sequence: subject letter followed by numbers and an optional 'a' or 'b'
-        // Example matches: a1, a3a, l12
-        let match = stealthKeyBuffer.match(/(a|l|d|m)(\d{1,2}[a-z]?)$/);
+        let match = stealthKeyBuffer.match(/(c|w)(\d{1,2}[a-z]?)$/);
         
         if (match) {
-            // Increased to 750ms so user has plenty of time to type the full code
             stealthExecuteTimeout = setTimeout(() => {
-                let subjectMap = { 'a': 'ada', 'l': 'latex', 'd': 'dbms', 'm': 'mc' };
+                let subjectMap = { 'c': 'cn', 'w': 'web' };
                 let subject = subjectMap[match[1]];
-                let progId = match[2]; // e.g. "3a" or "12"
+                let progId = match[2];
 
                 let programs = subjectDatabase[subject];
                 if (programs) {
-                    // Find the exact program by checking if its title starts with the progId followed by a dot or space
-                    // e.g. "3a. Floyd's Algorithm" or "12. N-Queen's Problem"
-                    let targetProg = programs.find(p => p.title.toLowerCase().startsWith(progId + ".") || p.title.toLowerCase().startsWith(progId + " "));
+                    let targetProg = programs.find(p =>
+                        p.title.toLowerCase().startsWith(progId + ".") ||
+                        p.title.toLowerCase().startsWith(progId + " ")
+                    );
                     
                     if (targetProg) {
-                        // Silently copy the code to clipboard
                         navigator.clipboard.writeText(targetProg.code).then(() => {
                             showStealthCopyToast(`${subject.toUpperCase()} ${progId.toUpperCase()} Copied`);
                         });
-                        stealthKeyBuffer = ""; // Reset buffer after successful copy
+                        stealthKeyBuffer = "";
                     }
                 }
             }, 750); 
